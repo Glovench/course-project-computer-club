@@ -1,0 +1,84 @@
+﻿@page
+@model computer_bd.Pages.Auth.RegisterModel
+
+@{
+    ViewData["Title"] = "Регистрация";
+    Layout = "_Layout";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Регистрация нового пользователя</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <h5 class="mb-3">ФИО</h5>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Account.Surname" class="form-label"></label>
+                            <input asp-for="Account.Surname" class="form-control" placeholder="Клевцов">
+                            <span asp-validation-for="Account.Surname" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Account.Name" class="form-label"></label>
+                            <input asp-for="Account.Name" class="form-control" placeholder="Антон">
+                            <span asp-validation-for="Account.Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Account.Patronymic" class="form-label"></label>
+                            <input asp-for="Account.Patronymic" class="form-control" placeholder="Тимурович">
+                            <span asp-validation-for="Account.Patronymic" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <h5 class="mb-3 mt-4">Контактные данные</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Account.Email" class="form-label"></label>
+                            <input asp-for="Account.Email" class="form-control" placeholder="primer@yandex.ru">
+                            <span asp-validation-for="Account.Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Account.Number" class="form-label"></label>
+                            <input asp-for="Account.Number" class="form-control" placeholder="+79121234567">
+                            <span asp-validation-for="Account.Number" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <h5 class="mb-3 mt-4">Пароль</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Account.Password" class="form-label"></label>
+                            <input asp-for="Account.Password" type="password" class="form-control" placeholder="Придумайте пароль">
+                            <span asp-validation-for="Account.Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Account.ConfirmPassword" class="form-label"></label>
+                            <input asp-for="Account.ConfirmPassword" type="password" class="form-control" placeholder="Повторите пароль">
+                            <span asp-validation-for="Account.ConfirmPassword" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-success btn-lg">Зарегистрироваться</button>
+                        <a asp-page="/Auth/Login" class="btn btn-outline-primary">Уже есть аккаунт? Войти</a>
+                        <a asp-page="/Index" class="btn btn-link">Вернуться на главную</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial">
+}

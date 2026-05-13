@@ -1,0 +1,73 @@
+﻿@page
+@model computer_bd.Pages.Bookings.CreateModel
+
+@{
+    ViewData["Title"] = "Бронирование";
+}
+
+<h2>Бронирование компьютера</h2>
+<hr>
+
+@if (!Model.AvailableComputers.Any())
+{
+    <div class="alert alert-warning">
+        Нет доступных компьютеров
+    </div>
+    <a asp-page="/Index" class="btn btn-secondary">На главную</a>
+}
+else
+{
+    <form method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="mb-3">
+            <label asp-for="ComputerCode" class="form-label"></label>
+            <select asp-for="ComputerCode" class="form-control">
+                <option value="">Выберите компьютер</option>
+                @foreach (var computer in Model.AvailableComputers)
+                {
+                    <option value="@computer.ComputerCode">Компьютер #@computer.ComputerCode</option>
+                }
+            </select>
+            <span asp-validation-for="ComputerCode" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="StartDate" class="form-label"></label>
+            <input asp-for="StartDate"
+                   type="datetime-local"
+                   class="form-control"
+                   asp-format="{0:yyyy-MM-ddTHH:mm}"
+                   max="9999-12-31T23:59">
+            <span asp-validation-for="StartDate" class="text-danger"></span>
+            <small class="text-muted">Максимально на 7 дней вперед</small>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="EndDate" class="form-label"></label>
+            <input asp-for="EndDate"
+                   type="datetime-local"
+                   class="form-control"
+                   asp-format="{0:yyyy-MM-ddTHH:mm}"
+                   max="9999-12-31T23:59">
+            <span asp-validation-for="EndDate" class="text-danger"></span>
+            <small class="text-muted">Максимально на 6 часов</small>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="Confirm" class="form-check-input">
+            <label asp-for="Confirm" class="form-check-label"></label>
+            <br />
+            <span asp-validation-for="Confirm" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Забронировать</button>
+            <a asp-page="/Index" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+}
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial">
+}

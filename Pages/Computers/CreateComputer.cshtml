@@ -1,0 +1,89 @@
+﻿@page
+@model computer_bd.Pages.Computers.CreateModel
+
+@{
+    ViewData["Title"] = "Управление компьютерами";
+}
+
+<h2>Управление компьютерами</h2>
+
+<hr>
+
+<form method="post" asp-page-handler="Add">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <div class="mb-3">
+        <label asp-for="Specifications" class="form-label"></label>
+        <textarea asp-for="Specifications" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Specifications" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Добавить компьютер</button>
+    <small class="text-muted ms-2">Компьютер будет создан со статусом "свободен"</small>
+</form>
+
+<hr>
+
+<h4>Список компьютеров</h4>
+
+@if (!Model.Computers.Any())
+{
+    <p class="text-muted">Нет компьютеров</p>
+}
+else
+{
+    <table class="table table-sm">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Характеристики</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var computer in Model.Computers)
+            {
+                var canDelete = Model.CanDelete.ContainsKey(computer.ComputerCode) && Model.CanDelete[computer.ComputerCode];
+
+                <tr>
+                    <td>@computer.ComputerCode</td>
+                    <td style="max-width: 400px; white-space: pre-line;">@computer.Specifications</td>
+                    <td>
+                        @if (computer.Status == "свободен")
+                        {
+                            <span class="badge bg-success">свободен</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">занят</span>
+                        }
+                    </td>
+                    <td>
+                        @if (canDelete)
+                        {
+                            <form method="post" asp-page-handler="Delete">
+                                <input type="hidden" name="computerCode" value="@computer.ComputerCode">
+                                <button type="submit" class="btn btn-sm btn-danger"
+                                        onclick="return confirm('Удалить компьютер #@computer.ComputerCode?')">
+                                    Удалить
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <small class="text-muted">Используется</small>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<hr>
+
+<a asp-page="/Index" class="btn btn-secondary">На главную</a>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial">
+}

@@ -1,0 +1,53 @@
+﻿@page
+@model computer_bd.Pages.Tariffs.IndexModel
+@using computer_bd.Models
+
+@{
+    ViewData["Title"] = "Тарифы";
+}
+
+<h2>Тарифы</h2>
+
+<div class="alert alert-info mb-3">
+    @Model.UserName, ваш баланс: @Model.UserBalance.ToString("N2") руб.
+</div>
+
+<div class="row">
+    @foreach (var tariff in Model.Tariffs)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 @(tariff.Cost > Model.UserBalance ? "border-danger" : "border-success")">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">@tariff.NameTariff</h5>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-success">@tariff.Cost.ToString("N2") руб.</h4>
+                    <p><strong>@tariff.IncludedMinutes минут</strong></p>
+                    <p>@tariff.Description</p>
+                </div>
+                <div class="card-footer">
+                    <form method="post">
+                        <input type="hidden" name="tariffCode" value="@tariff.TariffCode">
+
+                        @if (tariff.Cost <= Model.UserBalance)
+                        {
+                            <button type="submit" class="btn btn-success w-100">
+                                Купить за @tariff.Cost.ToString("N2") руб.
+                            </button>
+                        }
+                        else
+                        {
+                            <button class="btn btn-secondary w-100" disabled>
+                                Недостаточно средств
+                            </button>
+                        }
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<a asp-page="/Index" class="btn btn-secondary">На главную</a>

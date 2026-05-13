@@ -1,0 +1,41 @@
+﻿@page
+@model computer_bd.Pages.Sessions.EndModel
+
+@{
+    ViewData["Title"] = "Завершение сессии";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">Завершение сессии</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <h5 class="alert-heading">Вы уверены?</h5>
+                    <p>Вы собираетесь завершить текущую игровую сессию.</p>
+
+                    <div class="mt-3">
+                        <p><strong>Компьютер:</strong> #@Model.CurrentSession!.ComputerCode (@Model.CurrentSession.ComputerCodeNavigation?.Specifications)</p>
+                        <p><strong>Тариф:</strong> @Model.CurrentSession.TariffCodeNavigation?.NameTariff</p>
+                        <p><strong>Начало:</strong> @Model.CurrentSession.StartOfCurrentSession.ToString("dd.MM.yyyy HH:mm")</p>
+                    </div>
+                </div>
+
+                <form method="post">
+                    <input type="hidden" name="SessionCode" value="@Model.SessionCode">
+                        
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger btn-lg">
+                            <i class="bi bi-stop-circle"></i> Да, завершить сессию
+                        </button>
+                        <a asp-page="/Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Нет, вернуться
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

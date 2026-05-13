@@ -1,0 +1,56 @@
+﻿@page
+@model computer_bd.Pages.Accounts.ListModel
+
+@{
+    ViewData["Title"] = "Список клиентов";
+}
+
+<h2>Список клиентов</h2>
+
+<hr>
+
+@if (!Model.Users.Any())
+{
+    <p class="text-muted">Нет пользователей</p>
+}
+else
+{
+    <table class="table table-sm">
+        <thead>
+            <tr>
+                <th>ФИО</th>
+                <th>Email</th>
+                <th>Телефон</th>
+                <th>Баланс</th>
+                <th>Минуты</th>
+                <th>Роль</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model.Users)
+            {
+                <tr>
+                    <td>@user.FullName</td>
+                    <td>@user.Email</td>
+                    <td>@user.Number</td>
+                    <td>@user.Balance.ToString("N2") руб.</td>
+                    <td>@user.AvailableMinutesInt мин</td>
+                    <td>
+                        @if (user.RoleCodeNavigation?.Designation == "администратор")
+                        {
+                            <span class="badge bg-danger">Админ</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-primary">Клиент</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<hr>
+
+<a asp-page="/Index" class="btn btn-secondary">На главную</a>
